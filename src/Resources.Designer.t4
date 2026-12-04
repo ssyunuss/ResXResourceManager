@@ -12,7 +12,7 @@
 <#@ import namespace="System.Resources" #>
 <#@ import namespace="System.Collections" #>
 <#@ import namespace="System.ComponentModel.Design" #>
-<#@ output extension=".cs" #><#
+<#@ output extension=".cs" encoding="utf-8" #><#
 
     var resxItem = GetResxProjectItem();
     var resxPath = resxItem.FileNames[0];
@@ -55,15 +55,15 @@ namespace <#= localNamespace #> {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class <#= className #> {
-        
+
         private static global::System.Resources.ResourceManager resourceMan;
-        
+
         private static global::System.Globalization.CultureInfo resourceCulture;
-        
+
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
         internal <#= className #>() {
         }
-        
+
         /// <summary>
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
@@ -78,7 +78,7 @@ namespace <#= localNamespace #> {
             }
         }
 
-        
+
         /// <summary>
         ///   Overrides the current thread's CurrentUICulture property for all
         ///   resource lookups using this strongly typed resource class.
@@ -243,7 +243,7 @@ namespace <#= localNamespace #> {
     }
 <#
     // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-    //* <-- Add a second slash at the begining of this line to enable the LocalizedTextAttribute. 
+    //* <-- Remove the first slash in this line to disable the LocalizedTextAttribute
     // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // The LocalizedTextAttribute requires the the TomsToolbox.Essentials NuGet package.
     // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -384,7 +384,7 @@ namespace <#= localNamespace #> {
         var serviceProvider = (IServiceProvider)Host;
         var dte = (DTE2)serviceProvider.GetCOMService(typeof(DTE));
         var ttItem = dte.Solution.FindProjectItem(Host.TemplateFile);
-        return (ProjectItem)ttItem.Collection.Parent;        
+        return (ProjectItem)ttItem.Collection.Parent;
     }
 
     string GetLocalNamespace(ProjectItem resxItem)
@@ -406,7 +406,7 @@ namespace <#= localNamespace #> {
 
     void InsertRemarks(string comment)
     {
-        if (string.IsNullOrEmpty(comment)) 
+        if (string.IsNullOrEmpty(comment))
             return;
 
         WriteLine("        /// <remarks>");
@@ -451,7 +451,7 @@ namespace <#= localNamespace #> {
         value = XmlEscape(value);
         if (value.Length <= maxLen)
             return value;
-        
+
         return value.Substring(0, maxLen) + "...";
     }
 
